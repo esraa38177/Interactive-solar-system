@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Interactive Solar System</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <div id="app">
+        <h1></h1>
+        <p id="hint">Click a planet to explore it</p>
+
+        <!-- Info panel shown when a planet is clicked -->
+        <aside id="info-panel" class="hidden">
+            <button id="info-close" aria-label="Close">&times;</button>
+            <p id="info-type"></p>
+            <h2 id="info-name"></h2>
+            <p id="info-desc"></p>
+            <dl id="info-stats"></dl>
+            <p id="info-fact"></p>
+            <button id="info-back">&larr; Back to solar system</button>
+        </aside>
+
+        <div id="scene-container"></div>
+    </div>
+
+    <!-- Three.js -->
+    <script src="https://cdn.jsdelivr.net/npm/three@0.117.1/build/three.min.js"></script>
+
+    <!-- OrbitControls -->
+    <script src="https://cdn.jsdelivr.net/npm/three@0.117.1/examples/js/controls/OrbitControls.js"></script>
+
+    <!-- Project files -->
+    <script src="js/scene.js"></script>
+    <script src="js/textures.js"></script>
+    <script src="js/planets.js"></script>
+    <script src="js/planetInfo.js"></script>
+    <script src="js/interaction.js"></script>
+    <script src="js/main.js"></script>
+
+</body>
+</html>
