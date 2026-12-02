@@ -1,3 +1,4 @@
+
 * {
     margin: 0;
     padding: 0;
@@ -33,7 +34,7 @@ h1 {
     height: 100%;
 }
 
-/* ---------- Hint text ---------- */
+/* Hint at the bottom */
 #hint {
     position: absolute;
     bottom: 24px;
@@ -47,7 +48,7 @@ h1 {
     transition: opacity 0.4s;
 }
 
-/* ---------- Info panel ---------- */
+/* Planet information panel */
 #info-panel {
     position: absolute;
     top: 50%;
@@ -105,8 +106,13 @@ h1 {
     font-size: 13px;
 }
 
-#info-stats dt { color: #8d97bd; }
-#info-stats dd { text-align: right; }
+#info-stats dt {
+    color: #8d97bd;
+}
+
+#info-stats dd {
+    text-align: right;
+}
 
 #info-fact {
     color: #9fdada;
@@ -140,4 +146,6 @@ h1 {
     font-size: 14px;
 }
 
-#info-back:hover { background: rgba(255, 255, 255, 0.16); }
+#info-back:hover {
+    background: rgba(255, 255, 255, 0.16);
+}
