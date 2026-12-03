@@ -1,6 +1,6 @@
 
 // Set to true if you want to use image textures
-const USE_IMAGE_TEXTURES = false;
+const USE_IMAGE_TEXTURES = true;
 const SHOW_ORBIT_LINES = true;
 
 // Planet positions
@@ -10,13 +10,14 @@ const RING_RADIUS_Z = 6.6;
 
 // Planet information
 
+
 const PLANET_DATA = [
     {
         name: "Earth",
         size: 1.5,
         orbit: 1.00,
         angleDeg: 0,
-        file: "earth.jpg",
+        file: "2k_earth_daymap.jpg",
         color: 0x2266ff,
         rotationSpeed: 0.8,
         revolutionSpeed: 0.25
@@ -26,7 +27,7 @@ const PLANET_DATA = [
         size: 1.4,
         orbit: 1.80,
         angleDeg: 120,
-        file: "mars.jpg",
+        file: "2k_mars.jpg",
         color: 0xc9703f,
         rotationSpeed: 0.65,
         revolutionSpeed: 0.18
@@ -36,12 +37,13 @@ const PLANET_DATA = [
         size: 1.75,
         orbit: 2.60,
         angleDeg: 240,
-        file: "jupiter.jpg",
+        file: "2k_jupiter.jpg",
         color: 0xc09060,
         rotationSpeed: 1.1,
         revolutionSpeed: 0.12
     }
 ];
+
 
 
 // Creates the solar system
@@ -104,26 +106,66 @@ function createSun() {
 }
 
 // Creates and positions a planet
-function createPlanet(data) {
-    const geometry = new THREE.SphereGeometry(data.size, 64, 64);
-    const material = new THREE.MeshStandardMaterial({
-        map: createProceduralTexture(data.name),
-        roughness: 0.85,
-        metalness: 0.0
-    });
 
-    // Loads an image texture if enabled
+function createPlanet(data) {
+
+    const geometry = new THREE.SphereGeometry(data.size, 64, 64);
+
+    // Generate procedural texture as a fallback
+    const proceduralTexture = createProceduralTexture(data.name);
+
+    let material;
+
+    // Use different material types
+    if (data.name === "Jupiter") {
+
+        material = new THREE.MeshPhongMaterial({
+            map: proceduralTexture,
+            shininess: 18,
+            specular: 0x333333
+        });
+
+    } else {
+
+        material = new THREE.MeshStandardMaterial({
+            map: proceduralTexture,
+            roughness: 0.85,
+            metalness: 0.0
+        });
+    }
+
+    // Load real planet image textures
     if (USE_IMAGE_TEXTURES) {
-        new THREE.TextureLoader().load(
+
+        const textureLoader = new THREE.TextureLoader();
+
+        textureLoader.load(
             "assets/textures/" + data.file,
-            texture => {
+
+            // When texture loads successfully
+            (texture) => {
+
+                texture.encoding = THREE.sRGBEncoding;
+                texture.anisotropy = 8;
+
                 material.map = texture;
                 material.needsUpdate = true;
+
             },
+
             undefined,
-            () => console.warn("Texture not found, using procedural one:", data.file)
+
+            // If image cannot be loaded
+            (error) => {
+                console.warn(
+                    "Texture not found, using procedural texture:",
+                    data.file
+                );
+            }
         );
     }
+
+    // Keep the remaining original code below this line
 
     const planet = new THREE.Mesh(geometry, material);
     planet.name = data.name;
