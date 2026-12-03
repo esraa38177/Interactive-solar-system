@@ -7,11 +7,39 @@ const SHOW_ORBIT_LINES = false;
 const RING_RADIUS_X = 7.4;
 const RING_RADIUS_Z = 6.6;
 
+
 // Planet information
 const PLANET_DATA = [
-    { name: "Earth", size: 1.5, orbit: 1.00, angleDeg: 0, file: "earth.jpg", color: 0x2266ff },
-    { name: "Mars", size: 1.4, orbit: 1.00, angleDeg: 120, file: "mars.jpg", color: 0xc9703f },
-    { name: "Jupiter", size: 1.75, orbit: 1.00, angleDeg: 240, file: "jupiter.jpg", color: 0xc09060 }
+    {
+        name: "Earth",
+        size: 1.5,
+        orbit: 1.00,
+        angleDeg: 0,
+        file: "earth.jpg",
+        color: 0x2266ff,
+        rotationSpeed: 0.8,
+        revolutionSpeed: 0.25
+    },
+    {
+        name: "Mars",
+        size: 1.4,
+        orbit: 1.00,
+        angleDeg: 120,
+        file: "mars.jpg",
+        color: 0xc9703f,
+        rotationSpeed: 0.65,
+        revolutionSpeed: 0.18
+    },
+    {
+        name: "Jupiter",
+        size: 1.75,
+        orbit: 1.00,
+        angleDeg: 240,
+        file: "jupiter.jpg",
+        color: 0xc09060,
+        rotationSpeed: 1.1,
+        revolutionSpeed: 0.12
+    }
 ];
 
 // Creates the solar system
@@ -111,13 +139,16 @@ function createPlanet(data) {
     planet.castShadow = true;
     planet.receiveShadow = true;
 
-    planet.userData = {
-        type: "planet",
-        name: data.name,
-        orbit: data.orbit,
-        angle: angle,
-        originalColor: data.color
-    };
+   planet.userData = {
+    type: "planet",
+    name: data.name,
+    orbit: data.orbit,
+    angle: angle,
+    originalColor: data.color,
+
+    rotationSpeed: data.rotationSpeed,
+    revolutionSpeed: data.revolutionSpeed
+};
 
     return planet;
 }
@@ -148,3 +179,32 @@ function createOrbitLine(orbitMultiplier) {
     line.name = "OrbitLine";
     return line;
 }
+
+// Updates planet rotation and revolution
+function updateSolarSystem(solarSystem, deltaTime) {
+
+    // Prevent large jumps when the browser freezes
+    const safeDelta = Math.min(deltaTime, 0.05);
+
+    // Rotate the Sun
+    solarSystem.sun.rotation.y += 0.12 * safeDelta;
+
+    // Update each planet
+    solarSystem.planets.forEach(planet => {
+
+        const data = planet.userData;
+
+        // Rotation around its own axis
+        planet.rotation.y += data.rotationSpeed * safeDelta;
+
+        // Revolution around the Sun
+        data.angle += data.revolutionSpeed * safeDelta;
+
+        planet.position.x =
+            Math.cos(data.angle) * RING_RADIUS_X * data.orbit;
+
+        planet.position.z =
+            -Math.sin(data.angle) * RING_RADIUS_Z * data.orbit;
+    });
+}
+
