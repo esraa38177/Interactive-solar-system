@@ -1,7 +1,7 @@
 
 // Set to true if you want to use image textures
 const USE_IMAGE_TEXTURES = false;
-const SHOW_ORBIT_LINES = false;
+const SHOW_ORBIT_LINES = true;
 
 // Planet positions
 const RING_RADIUS_X = 7.4;
@@ -9,6 +9,7 @@ const RING_RADIUS_Z = 6.6;
 
 
 // Planet information
+
 const PLANET_DATA = [
     {
         name: "Earth",
@@ -23,7 +24,7 @@ const PLANET_DATA = [
     {
         name: "Mars",
         size: 1.4,
-        orbit: 1.00,
+        orbit: 1.80,
         angleDeg: 120,
         file: "mars.jpg",
         color: 0xc9703f,
@@ -33,7 +34,7 @@ const PLANET_DATA = [
     {
         name: "Jupiter",
         size: 1.75,
-        orbit: 1.00,
+        orbit: 2.60,
         angleDeg: 240,
         file: "jupiter.jpg",
         color: 0xc09060,
@@ -41,6 +42,7 @@ const PLANET_DATA = [
         revolutionSpeed: 0.12
     }
 ];
+
 
 // Creates the solar system
 function createSolarSystem(scene) {
