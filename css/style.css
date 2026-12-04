@@ -149,3 +149,118 @@ h1 {
 #info-back:hover {
     background: rgba(255, 255, 255, 0.16);
 }
+
+/* Control bar (zoom, orbit speed, pause, reset) */
+#controls-bar {
+    position: absolute;
+    left: 50%;
+    bottom: 56px;
+    transform: translateX(-50%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 10px 22px;
+    width: max-content;
+    max-width: calc(100% - 24px);
+    padding: 10px 18px;
+    z-index: 2;
+    background: rgba(10, 12, 30, 0.82);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-radius: 14px;
+    backdrop-filter: blur(6px);
+    font-size: 13px;
+}
+
+#controls-bar label {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: #8d97bd;
+}
+
+#controls-bar output {
+    min-width: 36px;
+    color: white;
+    font-variant-numeric: tabular-nums;
+}
+
+#controls-bar input[type="range"] {
+    width: 130px;
+    accent-color: #ffaa00;
+    cursor: pointer;
+}
+
+#controls-bar button {
+    padding: 6px 12px;
+    cursor: pointer;
+    font-family: inherit;
+    font-size: 13px;
+    color: white;
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 8px;
+}
+
+#controls-bar button:hover {
+    background: rgba(255, 255, 255, 0.16);
+}
+
+#controls-bar button[aria-pressed="true"] {
+    border-color: #ffaa00;
+    color: #ffaa00;
+}
+
+#controls-bar button:focus-visible,
+#controls-bar input:focus-visible,
+#info-panel button:focus-visible {
+    outline: 2px solid #ffaa00;
+    outline-offset: 2px;
+}
+
+/* Name label that follows the mouse when hovering a planet */
+#hover-label {
+    position: fixed;
+    z-index: 3;
+    padding: 4px 10px;
+    border-radius: 6px;
+    background: rgba(10, 12, 30, 0.9);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    font-size: 13px;
+    white-space: nowrap;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.12s;
+}
+
+#hover-label.show {
+    opacity: 1;
+}
+
+@media (max-width: 640px) {
+    #info-panel {
+        top: auto;
+        bottom: 150px;
+        right: 12px;
+        left: 12px;
+        width: auto;
+        max-width: none;
+        max-height: 45vh;
+        overflow-y: auto;
+        transform: none;
+    }
+    #info-panel.hidden {
+        transform: translateY(30px);
+    }
+    #controls-bar input[type="range"] {
+        width: 100px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    #info-panel,
+    #hint,
+    #hover-label {
+        transition: none;
+    }
+}
