@@ -149,3 +149,108 @@ h1 {
 #info-back:hover {
     background: rgba(255, 255, 255, 0.16);
 }
+
+/* Speed and zoom controls */
+#controls-panel {
+    position: absolute;
+    top: 20px;
+    left: 20px;
+    width: 280px;
+    padding: 14px 16px;
+    z-index: 2;
+    background: rgba(10, 12, 30, 0.82);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-radius: 12px;
+    backdrop-filter: blur(6px);
+    font-size: 13px;
+}
+
+.ctrl-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+}
+
+#controls-panel label {
+    color: #8d97bd;
+}
+
+#speed-value {
+    min-width: 52px;
+    text-align: right;
+}
+
+#speed-slider {
+    width: 100%;
+    margin: 8px 0 12px;
+    accent-color: #ffaa00;
+    cursor: pointer;
+}
+
+.ctrl-buttons button {
+    flex: 1 1 auto;
+    padding: 7px 8px;
+    white-space: nowrap;
+    cursor: pointer;
+    font-family: inherit;
+    font-size: 13px;
+    color: white;
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 8px;
+}
+
+.ctrl-buttons button:hover {
+    background: rgba(255, 255, 255, 0.16);
+}
+
+.ctrl-buttons button:focus-visible,
+#speed-slider:focus-visible {
+    outline: 2px solid #ffaa00;
+    outline-offset: 2px;
+}
+
+/* Planet name label that follows the mouse */
+#tooltip {
+    position: fixed;
+    z-index: 3;
+    padding: 5px 10px;
+    font-size: 13px;
+    color: white;
+    background: rgba(10, 12, 30, 0.9);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 6px;
+    pointer-events: none;
+    white-space: nowrap;
+}
+
+#tooltip.hidden {
+    display: none;
+}
+
+/* Small screens */
+@media (max-width: 700px) {
+    h1 {
+        font-size: 18px;
+        top: 12px;
+    }
+
+    #controls-panel {
+        top: auto;
+        bottom: 56px;
+        left: 12px;
+        width: calc(100% - 24px);
+    }
+
+    #info-panel {
+        top: auto;
+        bottom: 150px;
+        right: 12px;
+        transform: none;
+    }
+
+    #info-panel.hidden {
+        transform: translateX(30px);
+    }
+}

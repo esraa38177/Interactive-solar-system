@@ -9,7 +9,7 @@
 <body>
 
     <div id="app">
-        <h1></h1>
+        <h1>Interactive Solar System</h1>
         <p id="hint">Click a planet to explore it</p>
 
         <!-- Info panel shown when a planet is clicked -->
@@ -22,6 +22,24 @@
             <p id="info-fact"></p>
             <button id="info-back">&larr; Back to solar system</button>
         </aside>
+
+        <!-- Name label that follows the mouse over a planet -->
+        <div id="tooltip" class="hidden"></div>
+
+        <!-- Speed and zoom controls -->
+        <div id="controls-panel">
+            <div class="ctrl-row">
+                <label for="speed-slider">Orbit speed</label>
+                <span id="speed-value">1×</span>
+            </div>
+            <input id="speed-slider" type="range" min="0" max="5" step="0.25" value="1">
+            <div class="ctrl-row ctrl-buttons">
+                <button id="btn-pause" aria-pressed="false" title="Pause / play (Space)">❚❚ Pause</button>
+                <button id="btn-zoom-out" aria-label="Zoom out" title="Zoom out (-)">&minus;</button>
+                <button id="btn-zoom-in" aria-label="Zoom in" title="Zoom in (+)">+</button>
+                <button id="btn-reset" title="Return to the full view (Esc)">Reset view</button>
+            </div>
+        </div>
 
         <div id="scene-container"></div>
     </div>
@@ -38,6 +56,7 @@
     <script src="js/planets.js"></script>
     <script src="js/planetInfo.js"></script>
     <script src="js/interaction.js"></script>
+    <script src="js/ui.js"></script>
     <script src="js/main.js"></script>
 
 </body>

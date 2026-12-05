@@ -227,8 +227,8 @@ function createOrbitLine(orbitMultiplier) {
 // Updates planet rotation and revolution
 function updateSolarSystem(solarSystem, deltaTime) {
 
-    // Prevent large jumps when the browser freezes
-    const safeDelta = Math.min(deltaTime, 0.05);
+    // deltaTime is already clamped and scaled by the speed control in main.js
+    const safeDelta = deltaTime;
 
     // Rotate the Sun
     solarSystem.sun.rotation.y += 0.12 * safeDelta;
