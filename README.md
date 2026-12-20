@@ -1,167 +1,136 @@
-# Interactive-solar-system
 Interactive Solar System (Three.js)
-An interactive 3D visualization of our Solar System, developed using Three.js. The project recreates the Sun and all eight planets in a space environment, featuring procedural planetary textures, realistic lighting, shadows, Saturn's rings, and a starfield background.
 
-The project is designed to demonstrate fundamental 3D computer graphics concepts, including 3D modeling, geometry, materials, lighting, camera control, texture generation, and animation.
+An interactive 3D model of the Solar System that runs in the browser, built with Three.js for the CSCI452 Computer Graphics course (Phase 1).
 
-Project Objectives:
+The scene shows a glowing Sun and orbiting planets with procedurally generated textures, lighting and shadows, a starfield background, and an interactive interface: click a planet to zoom to it and read facts about it.
 
--Build a visually appealing 3D representation of the Solar System.
+Phase 1 Status
+Area	Status
+3D scene, camera, renderer, resize handling	Done
+Sun with surface texture and glow	Done
+Planets in the scene: Earth, Mars, Jupiter	Done
+Procedural (canvas-generated) planet textures	Done
+Lighting (ambient, point light at the Sun, directional fill) and soft shadows	Done
+Starfield background	Done
+Orbit, zoom and pan with the mouse (OrbitControls)	Done
+Planet picking (raycasting), hover label and highlight halo	Done
+Camera focus on the selected planet and information panel	Done
+Control bar: zoom slider, orbit speed, pause/resume, reset view	Done
+Mercury, Venus, Saturn (with rings), Uranus, Neptune	Planned for Phase 2
 
--Create the Sun and all eight planets using Three.js geometries.
+The information panel text (js/planetInfo.js) and the orbit/spin speeds (js/interaction.js) are already prepared for all eight planets. Only the 3D models for the planets marked "Planned" are still to be added.
 
--Apply different materials and textures to simulate planetary surfaces.
-
--Implement lighting and shadows to improve visual realism.
-
--Create a space environment with a starfield background.
-
--Allow users to explore the scene through interactive camera controls.
-
--Prepare the system for additional interaction features, including planet selection, camera zoom, and information panels.
-
-
-Project Structure:
-
-Interactive-Solar-System/
-│
-├── index.html
-│
+Features
+3D scene: perspective camera, WebGL renderer with antialiasing, resizes with the browser window.
+Sun: SphereGeometry with a procedural texture, MeshBasicMaterial so it appears self-lit, plus two additive glow sprites.
+Planets: SphereGeometry with MeshStandardMaterial and a procedural canvas texture (continents and oceans for Earth, a rusty surface for Mars, cloud bands for Jupiter). Planets are tilted and spin on their axes.
+Orbit animation: each planet moves around the Sun on an elliptical path at its own speed. Speeds are visual only and not to scale.
+Lighting and shadows: ambient light, a point light at the Sun that casts soft shadows (PCFSoftShadowMap, 2048 x 2048 shadow map), and a directional fill light.
+Starfield: two layers of randomly placed, slightly tinted stars (6000 small and 300 bright).
+Camera controls: rotate, pan and zoom with damping (zoom limited to a minimum and maximum distance).
+Interaction:
+Hover over a body to see its name and a soft halo.
+Click a body to select it. The camera follows it and zooms in, and an information panel opens with type, description, key facts and a fun fact.
+Click empty space, press Esc, or use the close button to deselect.
+Dragging the camera is not mistaken for a click.
+Control bar: zoom slider, orbit speed slider (0x to 5x), Pause/Resume button, Reset view button.
+Keyboard: Space pauses or resumes the animation, Esc closes the information panel.
+Project Structure
+Interactive-solar-system/
+├── index.html          Page layout, info panel markup, script loading order
 ├── css/
-│   └── style.css
-│
+│   └── style.css       Styling for the page, info panel, control bar and hover label
 ├── js/
-│   ├── scene.js
-│   ├── textures.js
-│   ├── planets.js
-│   ├── planetInfo.js
-│   └── main.js
-│
+│   ├── scene.js        Scene, camera, renderer, lights, OrbitControls, starfield, resize handler
+│   ├── textures.js     Procedural noise functions and canvas textures (Earth, Mars, Jupiter, Sun, glow)
+│   ├── planets.js      Planet data table, Sun and planet creation, optional orbit lines
+│   ├── planetInfo.js   Text and facts shown in the information panel (Sun + 8 planets)
+│   ├── ui.js           Builds the control bar, hover label, and fills the information panel
+│   ├── interaction.js  Raycasting, selection, camera focus, orbit and spin animation, UI callbacks
+│   └── main.js         Entry point: creates everything and runs the animation loop
 └── README.md
+What each file does
+File	Purpose
+index.html	Loads Three.js and OrbitControls from a CDN, then the project scripts. The script order matters (see below).
+css/style.css	Layout and look of the page, information panel, control bar and hover label.
+js/scene.js	createScene() sets up the scene, camera, renderer, shadows, lights and controls. createStarfield() and handleResize() are helpers.
+js/textures.js	Generates planet surfaces on an HTML canvas using value noise and fractal noise, then wraps them as THREE.CanvasTexture.
+js/planets.js	PLANET_DATA lists each planet (name, size, orbit multiplier, starting angle, colour). createSolarSystem() builds the Sun and planets inside one THREE.Group.
+js/planetInfo.js	BODY_INFO holds the information shown for each body. Keys must match the mesh names.
+js/ui.js	createUI() builds the control bar and tooltip and returns an object with showInfo, hideInfo, showTooltip and more.
+js/interaction.js	createInteraction() handles mouse picking, selection, smooth camera movement and the per-frame orbit/spin update.
+js/main.js	Calls the creation functions in order and starts requestAnimationFrame.
+Technologies and Libraries
+Technology	Use
+HTML5	Page structure
+CSS3	Interface styling
+JavaScript (ES6)	Application logic
+Three.js r117 (three@0.117.1)	3D rendering with WebGL
+OrbitControls (from the Three.js r117 examples)	Mouse camera control
+HTML Canvas API	Procedural texture generation
 
+Three.js and OrbitControls are loaded from the jsDelivr CDN, so an internet connection is required:
 
-Technologies and Libraries:
+html
+<script src="https://cdn.jsdelivr.net/npm/three@0.117.1/build/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.117.1/examples/js/controls/OrbitControls.js"></script>
 
-HTML5: Structures the application.
+No build step, package manager or installation is needed.
 
-CSS3: Styles the application and its interface.
-
-JavaScript: Implements the 3D environment and application logic.
-
-Three.js (r117.1): JavaScript 3D graphics library used to create and render the Solar System.
-
-OrbitControls: Provides interactive camera rotation, panning, and zooming.
-
-HTML Canvas API: Generates procedural surface textures for celestial bodies.
-
-Three.js and OrbitControls are loaded through CDN links, so an internet connection is required when running the project.
-
-
-Implemented Features:
-
-1. 3D Scene Initialization
-
-Creation of a Three.js scene.
-
-Perspective camera setup.
-
-WebGL renderer initialization.
-
-Responsive rendering when the browser window is resized.
-
-Enabled shadow mapping.
-
-2. Solar System Modeling
-
-A central Sun created using SphereGeometry.
-
-Eight planets: Mercury, Venus, Earth, Mars, Jupiter, Saturn, Uranus, and Neptune.
-
-Individual planet sizes, colors, and positions.
-
-Organized celestial objects using THREE.Group.
-
-3. Planetary Textures and Materials
-
-Procedural textures generated using the Canvas API.
-
-Different surface patterns for rocky planets and gas giants.
-
-Simulated continents, oceans, clouds, and polar ice on Earth.
-
-Crater details on Mercury.
-
-Cloud bands and atmospheric patterns on gas giants.
-
-Textured Sun with a glowing corona effect.
-
-MeshStandardMaterial, MeshBasicMaterial, and MeshPhongMaterial for different visual effects.
-
-4. Saturn's Rings
-
-Saturn's rings created using TorusGeometry.
-
-Multiple ring bands with different colors and thicknesses.
-
-Ring rotation and positioning around Saturn.
-
-5. Space Environment
-
-Dark space background.
-
-Procedurally generated starfield.
-
-Multiple star layers with different sizes and brightness levels.
-
-6. Lighting and Shadows
-
-Ambient lighting for general illumination.
-
-Point light positioned at the Sun.
-
-Directional fill light to improve visibility.
-
-Shadow mapping enabled for supported objects.
-
-7. Camera Controls
-
-OrbitControls integration.
-
-Camera rotation around the Solar System.
-
-Zoom in and zoom out.
-
-Camera panning.
-
-Smooth camera movement using damping.
-
-
-Planned Features:
-
-The following features are intended for the interaction module:
-
-Raycasting to detect clicked celestial objects.
-
-Selecting individual planets and the Sun.
-
-Smooth camera zoom toward the selected object.
-
-Displaying an information panel with planetary facts.
-
-Returning to the full Solar System view.
-
-
-
-How to Run the Project:
-
+How to Run
 Requirements
+A modern browser with WebGL support (Chrome, Edge, Firefox, Safari)
+An internet connection (for the CDN libraries)
+One of the following to serve the files locally: Visual Studio Code with the Live Server extension, or Python 3
+Steps
+Get the code
+bash
+git clone https://github.com/esraa38177/Interactive-solar-system.git
+cd Interactive-solar-system
 
-A modern web browser with WebGL support.
+Or download the ZIP from GitHub and extract it.
 
-Visual Studio Code (recommended).
+Start a local server using either option:
 
-Live Server extension for Visual Studio Code.
+Option A: VS Code Live Server
 
-Internet connection to load Three.js and OrbitControls from the CDN.
+Open the project folder in VS Code.
+Install the Live Server extension.
+Right-click index.html and choose Open with Live Server.
 
+Option B: Python
 
+bash
+python3 -m http.server 8000
+
+Then open http://localhost:8000 in your browser.
+
+The Solar System loads and starts moving immediately.
+
+Opening index.html directly by double-clicking usually works too, but a local server is recommended, especially if you enable image textures.
+
+How to Use
+Action	What it does
+Left-drag	Rotate the camera
+Right-drag	Pan the camera
+Mouse wheel	Zoom in and out
+Hover over a body	Shows its name and a highlight
+Click a body	Selects it, zooms to it and opens the information panel
+Click empty space or Esc	Deselects and closes the panel
+Zoom slider	Zooms the camera
+Orbit speed slider	Changes animation speed (0x to 5x)
+Pause / Space	Pauses or resumes the animation
+Reset view	Returns the camera to the default overview
+Customisation
+Add or change planets: edit the PLANET_DATA array in js/planets.js (size, orbit multiplier, starting angle). Add matching entries in js/textures.js (createProceduralTexture), and make sure a matching entry exists in BODY_INFO (js/planetInfo.js) and in the speed tables in js/interaction.js.
+Show orbit lines: set SHOW_ORBIT_LINES = true in js/planets.js.
+Use image textures instead of procedural ones: set USE_IMAGE_TEXTURES = true in js/planets.js and place the images in assets/textures/ (for example earth.jpg). If an image is missing, the procedural texture is used as a fallback.
+Script loading order
+
+The scripts in index.html depend on each other and must stay in this order:
+
+scene.js, textures.js, planets.js, planetInfo.js, ui.js, interaction.js, main.js
+
+Screenshots
+
+Overview of the solar system
