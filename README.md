@@ -134,3 +134,29 @@ scene.js, textures.js, planets.js, planetInfo.js, ui.js, interaction.js, main.js
 Screenshots
 
 Overview of the solar system
+
+Overview: the Sun with Earth, Mars and Jupiter, the starfield, and the control bar.
+
+Sun selected with the information panel
+
+The Sun selected: camera focus, highlight halo and information panel.
+
+Earth selected with the information panel
+
+Earth selected: procedural continents, oceans and clouds.
+
+Known Limitations (Phase 1)
+Only Earth, Mars and Jupiter are modelled so far; the remaining five planets and Saturn's rings are planned.
+Orbit sizes, planet sizes and speeds are not to scale, to keep everything visible on screen.
+Requires an internet connection for the CDN libraries.
+Planned for Phase 2
+Add Mercury, Venus, Saturn (with rings), Uranus and Neptune.
+Add orbit lines and image textures as an option.
+Final polish, testing and the final report.
+Team
+
+Developed as part of CSCI452 Computer Graphics by:
+
+Esraa Ahmed (221000462)
+Sara Mohamed (221001386)
+Ziad Mohamed (221001016)
