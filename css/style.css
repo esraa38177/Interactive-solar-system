@@ -150,49 +150,48 @@ h1 {
     background: rgba(255, 255, 255, 0.16);
 }
 
-/* Control bar (zoom, orbit speed, pause, reset) */
-#controls-bar {
+/* Speed and zoom controls */
+#controls-panel {
     position: absolute;
-    left: 50%;
-    bottom: 56px;
-    transform: translateX(-50%);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    flex-wrap: wrap;
-    gap: 10px 22px;
-    width: max-content;
-    max-width: calc(100% - 24px);
-    padding: 10px 18px;
+    top: 20px;
+    left: 20px;
+    width: 280px;
+    padding: 14px 16px;
     z-index: 2;
     background: rgba(10, 12, 30, 0.82);
     border: 1px solid rgba(255, 255, 255, 0.15);
-    border-radius: 14px;
+    border-radius: 12px;
     backdrop-filter: blur(6px);
     font-size: 13px;
 }
 
-#controls-bar label {
+.ctrl-row {
     display: flex;
     align-items: center;
-    gap: 10px;
+    justify-content: space-between;
+    gap: 8px;
+}
+
+#controls-panel label {
     color: #8d97bd;
 }
 
-#controls-bar output {
-    min-width: 36px;
-    color: white;
-    font-variant-numeric: tabular-nums;
+#speed-value {
+    min-width: 52px;
+    text-align: right;
 }
 
-#controls-bar input[type="range"] {
-    width: 130px;
+#speed-slider {
+    width: 100%;
+    margin: 8px 0 12px;
     accent-color: #ffaa00;
     cursor: pointer;
 }
 
-#controls-bar button {
-    padding: 6px 12px;
+.ctrl-buttons button {
+    flex: 1 1 auto;
+    padding: 7px 8px;
+    white-space: nowrap;
     cursor: pointer;
     font-family: inherit;
     font-size: 13px;
@@ -202,65 +201,56 @@ h1 {
     border-radius: 8px;
 }
 
-#controls-bar button:hover {
+.ctrl-buttons button:hover {
     background: rgba(255, 255, 255, 0.16);
 }
 
-#controls-bar button[aria-pressed="true"] {
-    border-color: #ffaa00;
-    color: #ffaa00;
-}
-
-#controls-bar button:focus-visible,
-#controls-bar input:focus-visible,
-#info-panel button:focus-visible {
+.ctrl-buttons button:focus-visible,
+#speed-slider:focus-visible {
     outline: 2px solid #ffaa00;
     outline-offset: 2px;
 }
 
-/* Name label that follows the mouse when hovering a planet */
-#hover-label {
+/* Planet name label that follows the mouse */
+#tooltip {
     position: fixed;
     z-index: 3;
-    padding: 4px 10px;
-    border-radius: 6px;
-    background: rgba(10, 12, 30, 0.9);
-    border: 1px solid rgba(255, 255, 255, 0.15);
+    padding: 5px 10px;
     font-size: 13px;
-    white-space: nowrap;
+    color: white;
+    background: rgba(10, 12, 30, 0.9);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 6px;
     pointer-events: none;
-    opacity: 0;
-    transition: opacity 0.12s;
+    white-space: nowrap;
 }
 
-#hover-label.show {
-    opacity: 1;
+#tooltip.hidden {
+    display: none;
 }
 
-@media (max-width: 640px) {
+/* Small screens */
+@media (max-width: 700px) {
+    h1 {
+        font-size: 18px;
+        top: 12px;
+    }
+
+    #controls-panel {
+        top: auto;
+        bottom: 56px;
+        left: 12px;
+        width: calc(100% - 24px);
+    }
+
     #info-panel {
         top: auto;
         bottom: 150px;
         right: 12px;
-        left: 12px;
-        width: auto;
-        max-width: none;
-        max-height: 45vh;
-        overflow-y: auto;
         transform: none;
     }
-    #info-panel.hidden {
-        transform: translateY(30px);
-    }
-    #controls-bar input[type="range"] {
-        width: 100px;
-    }
-}
 
-@media (prefers-reduced-motion: reduce) {
-    #info-panel,
-    #hint,
-    #hover-label {
-        transition: none;
+    #info-panel.hidden {
+        transform: translateX(30px);
     }
 }

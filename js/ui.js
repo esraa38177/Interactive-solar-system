@@ -1,130 +1,60 @@
-// ---------------------------------------------------------------
-// ui.js  -  Fills the info panel defined in style.css and builds the
-// control bar and hover label. interaction.js assigns the callbacks
-// (onZoom, onSpeed, onPause, onReset, onClose).
-// ---------------------------------------------------------------
+// Control panel: orbit speed, pause/play, zoom buttons and reset view.
+// Returns getTimeScale(), which main.js uses to speed up or slow down the animation.
+function setupUI(interaction) {
 
-// Body data (BODY_INFO) is defined in planetInfo.js
+    const state = { speed: 1, paused: false };
 
-// Creates the info panel only if index.html doesn't already contain it
-function ensureInfoPanel() {
-    if (document.getElementById("info-panel")) return;
+    const slider = document.getElementById("speed-slider");
+    const speedValue = document.getElementById("speed-value");
+    const pauseBtn = document.getElementById("btn-pause");
 
-    const panel = document.createElement("aside");
-    panel.id = "info-panel";
-    panel.className = "hidden";
-    panel.innerHTML = `
-        <button id="info-close" aria-label="Close">&times;</button>
-        <p id="info-type"></p>
-        <h2 id="info-name"></h2>
-        <p id="info-desc"></p>
-        <dl id="info-stats"></dl>
-        <p id="info-fact"></p>
-        <button id="info-back">Back to overview</button>
-    `;
-    document.body.appendChild(panel);
-}
+    const ZOOM_IN = 0.75;    // each press moves the camera to 75% of the distance
+    const ZOOM_OUT = 1 / ZOOM_IN;
 
-function createUI() {
-    ensureInfoPanel();
+    // Updates the labels so the user always sees the current state
+    function refresh() {
+        speedValue.textContent = state.paused
+            ? "Paused"
+            : Math.round(state.speed * 100) / 100 + "×";
+        pauseBtn.textContent = state.paused ? "▶ Play" : "❚❚ Pause";
+        pauseBtn.setAttribute("aria-pressed", String(state.paused));
+    }
 
-    const panel = document.getElementById("info-panel");
-    const hint = document.getElementById("hint"); // optional
-    panel.classList.add("hidden"); // start with the panel closed
-    const $ = id => document.getElementById(id);
+    function togglePause() {
+        state.paused = !state.paused;
+        refresh();
+    }
 
-    // Control bar and hover label
-    const bar = document.createElement("div");
-    bar.id = "controls-bar";
-    bar.innerHTML = `
-        <label>Zoom
-            <input type="range" id="ctl-zoom" min="0" max="100" step="1" value="50">
-        </label>
-        <label>Orbit speed
-            <input type="range" id="ctl-speed" min="0" max="5" step="0.1" value="1">
-            <output id="ctl-speed-out">1.0x</output>
-        </label>
-        <button id="ctl-pause" aria-pressed="false">Pause</button>
-        <button id="ctl-reset">Reset view</button>
-    `;
-    document.body.appendChild(bar);
+    slider.addEventListener("input", () => {
+        state.speed = parseFloat(slider.value);
+        // Moving the slider resumes the animation
+        state.paused = false;
+        refresh();
+    });
 
-    const tip = document.createElement("div");
-    tip.id = "hover-label";
-    document.body.appendChild(tip);
+    pauseBtn.addEventListener("click", togglePause);
+    document.getElementById("btn-zoom-in").addEventListener("click", () => interaction.zoomBy(ZOOM_IN));
+    document.getElementById("btn-zoom-out").addEventListener("click", () => interaction.zoomBy(ZOOM_OUT));
+    document.getElementById("btn-reset").addEventListener("click", () => interaction.goHome());
 
-    const zoomInput = $("ctl-zoom");
-    const speedInput = $("ctl-speed");
-    const speedOut = $("ctl-speed-out");
-    const pauseBtn = $("ctl-pause");
+    // Keyboard shortcuts: Space = pause, + / - = zoom
+    window.addEventListener("keydown", (e) => {
+        const tag = e.target.tagName;
+        if (tag === "INPUT") return;
 
-    const ui = {
-        // Callbacks, set by interaction.js
-        onZoom: null,    // (sliderValue 0..100)
-        onSpeed: null,   // (multiplier)
-        onPause: null,   // (isPaused)
-        onReset: null,
-        onClose: null,
-
-        showInfo(name) {
-            const info = BODY_INFO[name];
-            if (!info) return;
-            $("info-type").textContent = info.type;
-            $("info-name").textContent = name;
-            $("info-desc").textContent = info.desc;
-            $("info-stats").innerHTML = info.facts
-                .map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`)
-                .join("");
-            $("info-fact").textContent = info.fun;
-            panel.classList.remove("hidden");
-            if (hint) hint.classList.add("hidden");
-        },
-
-        hideInfo() {
-            panel.classList.add("hidden");
-            if (hint) hint.classList.remove("hidden");
-        },
-
-        showTooltip(text, x, y) {
-            tip.textContent = text;
-            tip.style.left = x + 14 + "px";
-            tip.style.top = y + 14 + "px";
-            tip.classList.add("show");
-        },
-
-        hideTooltip() {
-            tip.classList.remove("show");
-        },
-
-        // Moves the zoom slider without fighting the user's drag
-        setZoomSlider(value) {
-            if (document.activeElement !== zoomInput) zoomInput.value = value;
-        },
-
-        setPaused(paused) {
-            pauseBtn.textContent = paused ? "Resume" : "Pause";
-            pauseBtn.setAttribute("aria-pressed", String(paused));
+        if (e.code === "Space" && tag !== "BUTTON") {
+            e.preventDefault();
+            togglePause();
+        } else if (e.key === "+" || e.key === "=") {
+            interaction.zoomBy(ZOOM_IN);
+        } else if (e.key === "-" || e.key === "_") {
+            interaction.zoomBy(ZOOM_OUT);
         }
+    });
+
+    refresh();
+
+    return {
+        getTimeScale: () => (state.paused ? 0 : state.speed)
     };
-
-    // Wire DOM events
-    $("info-close").addEventListener("click", () => ui.onClose && ui.onClose());
-    $("info-back").addEventListener("click", () => ui.onReset && ui.onReset());
-    $("ctl-reset").addEventListener("click", () => ui.onReset && ui.onReset());
-
-    zoomInput.addEventListener("input", () => ui.onZoom && ui.onZoom(Number(zoomInput.value)));
-
-    speedInput.addEventListener("input", () => {
-        const v = Number(speedInput.value);
-        speedOut.textContent = v.toFixed(1) + "x";
-        ui.onSpeed && ui.onSpeed(v);
-    });
-
-    pauseBtn.addEventListener("click", () => {
-        const paused = pauseBtn.getAttribute("aria-pressed") !== "true";
-        ui.setPaused(paused);
-        ui.onPause && ui.onPause(paused);
-    });
-
-    return ui;
 }

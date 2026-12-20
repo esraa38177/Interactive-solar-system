@@ -20,25 +20,51 @@ function createScene() {
     const renderer = new THREE.WebGLRenderer({ antialias: true });
     renderer.setSize(window.innerWidth, window.innerHeight);
     renderer.setPixelRatio(window.devicePixelRatio);
+    renderer.outputEncoding = THREE.sRGBEncoding;
     renderer.shadowMap.enabled = true;
     renderer.shadowMap.type = THREE.PCFSoftShadowMap;
     document.getElementById("scene-container").appendChild(renderer.domElement);
 
-    // Lighting
-    scene.add(new THREE.AmbientLight(0xffffff, 0.45));
+   
+// Lighting
 
-    const sunLight = new THREE.PointLight(0xfff0d0, 1.8, 200);
-    sunLight.position.set(0, 0, 0);
-    sunLight.castShadow = true;
-    sunLight.shadow.mapSize.width = 2048;
-    sunLight.shadow.mapSize.height = 2048;
-    sunLight.shadow.camera.near = 0.5;
-    sunLight.shadow.camera.far = 100;
-    scene.add(sunLight);
+// Soft ambient light
+const ambientLight = new THREE.AmbientLight(
+    0xffffff,
+    0.30
+);
+scene.add(ambientLight);
 
-    const fillLight = new THREE.DirectionalLight(0xdde8ff, 0.7);
-    fillLight.position.set(0, 18, 11);
-    scene.add(fillLight);
+// Main sunlight
+const sunLight = new THREE.PointLight(
+    0xffe8c8,
+    2.2,
+    200
+);
+
+sunLight.position.set(0, 0, 0);
+sunLight.castShadow = true;
+
+// Shadow quality
+sunLight.shadow.mapSize.width = 2048;
+sunLight.shadow.mapSize.height = 2048;
+
+sunLight.shadow.camera.near = 0.5;
+sunLight.shadow.camera.far = 100;
+
+// Reduce shadow artifacts
+sunLight.shadow.bias = -0.0001;
+
+scene.add(sunLight);
+
+// Soft blue fill light
+const fillLight = new THREE.DirectionalLight(
+    0xdde8ff,
+    0.35
+);
+
+fillLight.position.set(-12, 10, 8);
+scene.add(fillLight);
 
     // Camera controls
     const controls = new THREE.OrbitControls(camera, renderer.domElement);
