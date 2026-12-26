@@ -3,14 +3,25 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Interactive Solar System</title>
+    <title>Interactive Solar System - Learn the Planets</title>
     <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
 
+    <!-- Entry screen -->
+    <div id="intro">
+        <div id="intro-content">
+            <p id="intro-kicker">CSCI452 · Computer Graphics</p>
+            <h2 id="intro-title">Interactive Solar System</h2>
+            <p id="intro-text">Explore the Sun and the eight planets in 3D. Click any world to fly to it, learn its facts, then test yourself with the quiz.</p>
+            <button id="intro-enter">Enter</button>
+            <p id="intro-note">🔊 Best with sound on. You can change the volume or mute any time.</p>
+        </div>
+    </div>
+
     <div id="app">
         <h1>Interactive Solar System</h1>
-        <p id="hint">Click a planet to explore it</p>
+        <p id="hint">Click a planet to explore it · keys 0–9 jump to a world · H hides the menu</p>
 
         <!-- Info panel shown when a planet is clicked -->
         <aside id="info-panel" class="hidden">
@@ -19,6 +30,11 @@
             <h2 id="info-name"></h2>
             <p id="info-desc"></p>
             <dl id="info-stats"></dl>
+            <div id="weight-box">
+                <label for="weight-input">Your weight (kg)</label>
+                <input id="weight-input" type="number" min="1" max="300" value="60">
+                <p id="weight-result"></p>
+            </div>
             <p id="info-fact"></p>
             <button id="info-back">&larr; Back to solar system</button>
         </aside>
@@ -27,6 +43,8 @@
         <div id="tooltip" class="hidden"></div>
 
         <!-- Speed and zoom controls -->
+        <button id="menu-toggle" title="Show / hide the menu (H)">☰ Menu</button>
+
         <div id="controls-panel">
             <div class="ctrl-row">
                 <label for="speed-slider">Orbit speed</label>
@@ -39,6 +57,43 @@
                 <button id="btn-zoom-in" aria-label="Zoom in" title="Zoom in (+)">+</button>
                 <button id="btn-reset" title="Return to the full view (Esc)">Reset view</button>
             </div>
+            <div class="ctrl-row ctrl-buttons">
+                <button id="btn-orbits" aria-pressed="true">Orbits</button>
+                <button id="btn-quiz">Quiz</button>
+            </div>
+            <div class="ctrl-row ctrl-buttons sound-row">
+                <button id="btn-sound" aria-pressed="true" title="Mute / unmute (M)">🔊 Sound</button>
+                <input id="volume-slider" type="range" min="0" max="1" step="0.05" value="0.5" aria-label="Volume">
+            </div>
+            <div class="ctrl-row ctrl-buttons">
+                <button id="btn-tour" title="Guided tour of the whole Solar System">🚀 Tour</button>
+                <button id="btn-shot" title="Save a picture of the current view">📷 Photo</button>
+                <button id="btn-full" title="Fullscreen">⛶ Full</button>
+            </div>
+            <div class="ctrl-row ctrl-buttons">
+                <button id="btn-reverse" aria-pressed="false" title="Run time backwards">⏪ Reverse</button>
+                <button id="btn-trails" aria-pressed="false" title="Show fading trails behind the planets">Trails</button>
+                <button id="btn-glow" aria-pressed="true" title="Turn the glow effect on or off">✨ Glow</button>
+            </div>
+            <div class="ctrl-row ctrl-buttons">
+                <button id="btn-zodiac" aria-pressed="true" title="Zodiac constellations (click a name to learn more)">♈ Zodiac</button>
+                <button id="btn-sparkles" aria-pressed="true" title="Stardust trail behind the cursor">✦ Sparkle</button>
+            </div>
+        </div>
+
+        <!-- Quick menu: jump to any body -->
+        <nav id="planet-nav" aria-label="Planets"></nav>
+
+        <!-- Quiz window -->
+        <div id="quiz" class="hidden">
+            <div id="quiz-box">
+                <button id="quiz-close" aria-label="Close quiz">&times;</button>
+                <p id="quiz-progress"></p>
+                <h2 id="quiz-question"></h2>
+                <div id="quiz-options"></div>
+                <p id="quiz-feedback"></p>
+                <button id="quiz-next" class="hidden">Next</button>
+            </div>
         </div>
 
         <div id="scene-container"></div>
@@ -50,6 +105,14 @@
     <!-- OrbitControls -->
     <script src="https://cdn.jsdelivr.net/npm/three@0.117.1/examples/js/controls/OrbitControls.js"></script>
 
+    <!-- Post-processing (glow effect) -->
+    <script src="https://cdn.jsdelivr.net/npm/three@0.117.1/examples/js/shaders/CopyShader.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.117.1/examples/js/shaders/LuminosityHighPassShader.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.117.1/examples/js/postprocessing/EffectComposer.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.117.1/examples/js/postprocessing/RenderPass.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.117.1/examples/js/postprocessing/ShaderPass.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.117.1/examples/js/postprocessing/UnrealBloomPass.js"></script>
+
     <!-- Project files -->
     <script src="js/scene.js"></script>
     <script src="js/textures.js"></script>
@@ -57,6 +120,17 @@
     <script src="js/planetInfo.js"></script>
     <script src="js/interaction.js"></script>
     <script src="js/ui.js"></script>
+    <script src="js/quiz.js"></script>
+    <script src="js/audio.js"></script>
+    <script src="js/intro.js"></script>
+    <script src="js/features.js"></script>
+    <script src="js/postfx.js"></script>
+    <script src="js/extras.js"></script>
+    <script src="js/missions.js"></script>
+    <script src="js/satellites.js"></script>
+    <script src="js/zodiac.js"></script>
+    <script src="js/dreamy.js"></script>
+    <script src="js/explorer.js"></script>
     <script src="js/main.js"></script>
 
 </body>

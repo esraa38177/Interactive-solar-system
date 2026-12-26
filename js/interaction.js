@@ -122,7 +122,7 @@ function setupInteraction(camera, renderer, controls, solarSystem) {
         focused = body;
         returning = false;
         zoomGoal = null;
-        focusDistance = radius * 4;
+        focusDistance = radius * (body.name === "Saturn" ? 6.5 : 4);
         settleTime = 1.5;
 
         // Allow the camera to get closer than in the overview

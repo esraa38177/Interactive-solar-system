@@ -8,7 +8,7 @@ Phase 1 Status
 Area	Status
 3D scene, camera, renderer, resize handling	Done
 Sun with surface texture and glow	Done
-Planets in the scene: Earth, Mars, Jupiter	Done
+Planets in the scene: all 8 planets	Done
 Procedural (canvas-generated) planet textures	Done
 Lighting (ambient, point light at the Sun, directional fill) and soft shadows	Done
 Starfield background	Done
@@ -16,7 +16,8 @@ Orbit, zoom and pan with the mouse (OrbitControls)	Done
 Planet picking (raycasting), hover label and highlight halo	Done
 Camera focus on the selected planet and information panel	Done
 Control bar: zoom slider, orbit speed, pause/resume, reset view	Done
-Mercury, Venus, Saturn (with rings), Uranus, Neptune	Planned for Phase 2
+Mercury, Venus, Saturn (with rings), Uranus, Neptune	Done
+Learning features: planet menu, orbit toggle, quiz, entry screen, sound	Done
 
 The information panel text (js/planetInfo.js) and the orbit/spin speeds (js/interaction.js) are already prepared for all eight planets. Only the 3D models for the planets marked "Planned" are still to be added.
 
@@ -160,3 +161,49 @@ Developed as part of CSCI452 Computer Graphics by:
 Esraa Ahmed (221000462)
 Sara Mohamed (221001386)
 Ziad Mohamed (221001016)
+
+## Learning features (teaching-website update)
+- **Planet menu** (bottom bar): jump straight to the Sun or any planet.
+- **Entry screen**: title page with an Enter button; the camera flies in when you enter.\n- **Sound**: ambient space music generated with the Web Audio API (no audio files), with a mute button, volume slider and the M key.\n- **Space scenery**: nebula clouds, 14,000+ stars, an asteroid belt between Mars and Jupiter, and shooting stars.\n- **Orbits** button: show or hide the orbit paths.
+- **Quiz** button: 7 multiple-choice questions with an explanation after each answer (`js/quiz.js`).
+- All 8 planets with an info panel; Saturn has rings built from `TorusGeometry`.
+- Real textures: Earth, Mars and Jupiter are included. For the others, download the free 2K maps from
+  https://www.solarsystemscope.com/textures/ (CC BY 4.0) into `assets/textures/` with these names:
+  `2k_mercury.jpg`, `2k_venus_surface.jpg`, `2k_saturn.jpg`, `2k_uranus.jpg`, `2k_neptune.jpg`.
+  Until then those planets use the generated textures.
+- **Menu button** (top-left, or the H key) shows or hides the controls and the planet bar.
+- **Moons**: Moon, Phobos, Deimos, the 4 Galilean moons, Titan and Triton, plus a belt of ~1000 3D asteroid rocks.
+- **Guided tour** (Tour button): flies to the Sun and every planet in turn, showing facts. Click or press Esc to stop.
+- **Weight calculator** in each info panel: enter your weight to see what you would weigh there.
+- **Atmospheres and clouds**: glowing halos on Venus, Earth, Mars, Saturn, Uranus and Neptune (custom GLSL shader) and a moving cloud layer on Earth.
+- **Photo** button saves a PNG of the current view; **Full** toggles fullscreen.
+- **Bloom glow** (post-processing with `UnrealBloomPass`): the Sun and bright stars glow like a photograph.
+- **Comet** on a stretched elliptical orbit: fast and with a long tail near the Sun, slow and short far away (Kepler's second law). The tail always points away from the Sun.
+- **Space station** orbiting Earth (zoom in on Earth to see it).
+- **Pluto** (dwarf planet) added, 10 bodies in total.
+- **Explorer rank**: visit every world to go from Cadet to Master Explorer. Info panels have comparison bars (size, distance, gravity).
+- **Keyboard**: `0` Sun, `1`-`9` planets and Pluto, `H` hide menu, `M` mute.
+
+## Research: what other interactive solar system sites do
+We studied NASA's Eyes on the Solar System, Solar System Scope, KStars, and several student/community simulators.
+Common features and what we built from them:
+
+| Feature seen on other sites | Our version |
+|---|---|
+| Time controls: play, pause, reverse, speed, shown with a date | Speed slider, play/pause and a **Reverse** button |
+| Orbit lines and trails that can be toggled | **Orbits** toggle and fading planet **Trails** |
+| Spacecraft and missions (NASA Eyes lists 120+) | **Voyager 1**, **Parker Solar Probe**, a space station around Earth, a **comet** |
+| Realistic asteroid belt with named bodies such as Ceres | ~1000 3D rocks plus clickable dwarf planet **Ceres** (and Pluto) |
+| Guided tours | **Tour** button |
+| Click any object to visit it, goto animations | Click or keys 0-9, smooth camera fly-to |
+| Quizzes and comparison tools for learning | 12-question **Quiz**, comparison bars, **weight calculator**, explorer rank |
+
+## Zodiac, satellites and the dreamy look
+Research notes: the zodiac constellations lie along the ecliptic, the Sun's apparent path, which is the same plane as the planets' orbits.
+The ecliptic actually crosses 13 constellations (including Ophiuchus), but traditionally 12 are used for the zodiac signs.
+Aurora-style gradients, glass panels, twinkling stars and cursor effects are common ingredients of "dreamy" space websites.
+
+- **Zodiac ring** (`js/zodiac.js`): the 12 constellations as glowing, twinkling star figures with lines, placed with real star coordinates converted to the ecliptic.
+  Click a name for its traditional dates, main stars and a fact. Toggle with the Zodiac button. Zoom out to see the whole ring.
+- **Satellites** (`js/satellites.js`): Hubble, a GPS-style constellation with a faint orbit ring, and a train of small satellites around Earth.
+- **Dreamy details** (`js/dreamy.js` and CSS): stardust cursor trail (Sparkle button), animated aurora and shimmering title on the entry screen, violet-glow glass panels.

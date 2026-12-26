@@ -142,6 +142,34 @@ function createProceduralTexture(name) {
             canvas = gasTexture([0x8a6a4a, 0xe8d8b8, 0xc09060, 0xf0e6d0, 0x9a5a3a], 9, 0.9);
             break;
 
+        case "Mercury":
+            canvas = noiseTexture([0x6a5530, 0x9c7f4a, 0xd8b878], 6, 6, 5, 1.6);
+            break;
+
+        case "Venus":
+            canvas = gasTexture([0xb5651d, 0xe0a050, 0xf2c885, 0xc98438], 2.5, 0.8);
+            break;
+
+        case "Saturn":
+            canvas = gasTexture([0xb89860, 0xe8d098, 0xf2e2b8, 0xd0b070], 7, 0.25);
+            break;
+
+        case "Uranus":
+            canvas = gasTexture([0x9fdada, 0xcff2f2, 0xa0d8dc], 3, 0.3);
+            break;
+
+        case "Neptune":
+            canvas = gasTexture([0x1d3f9a, 0x3a68d8, 0x2a4fc0, 0x5a88f0], 5, 0.8);
+            break;
+
+        case "Pluto":
+            canvas = noiseTexture([0x6b5a4a, 0xc9b79c, 0xe8dcc8], 6, 6, 5, 1.8);
+            break;
+
+        case "Ceres":
+            canvas = noiseTexture([0x4f4a46, 0x8a8178, 0xb5ada2], 6, 6, 5, 1.8);
+            break;
+
         case "Sun":
             canvas = noiseTexture([0xd23a00, 0xff7a00, 0xffc61a, 0xfff2a0], 12, 6, 5, 2.2);
             break;
@@ -166,5 +194,28 @@ function createGlowTexture() {
     g.addColorStop(1, "rgba(255,60,0,0)");
     ctx.fillStyle = g;
     ctx.fillRect(0, 0, size, size);
+    return new THREE.CanvasTexture(canvas);
+}
+
+// Transparent white cloud texture for Earth's cloud layer
+function createCloudTexture() {
+    noiseSeed = 99;
+    const w = 512, h = 256;
+    const canvas = document.createElement("canvas");
+    canvas.width = w;
+    canvas.height = h;
+    const ctx = canvas.getContext("2d");
+    const img = ctx.createImageData(w, h);
+
+    for (let y = 0; y < h; y++) {
+        for (let x = 0; x < w; x++) {
+            const c = fbm(x / w, y / h, 6, 6, 5);
+            const alpha = Math.max(0, Math.min(1, (c - 0.5) * 3.2));
+            const i = (y * w + x) * 4;
+            img.data[i] = img.data[i + 1] = img.data[i + 2] = 255;
+            img.data[i + 3] = alpha * 230;
+        }
+    }
+    ctx.putImageData(img, 0, 0);
     return new THREE.CanvasTexture(canvas);
 }
